@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: ai-learning-platform-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    plan: starter
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ai-learning-platform-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: BACKEND_CORS_ORIGINS
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-5
+      - key: EMBEDDING_MODEL
+        value: sentence-transformers/all-MiniLM-L6-v2
+      - key: UPLOAD_DIR
+        value: /app/uploads
+      - key: VECTOR_INDEX_PATH
+        value: /app/vector_store/faiss.index
+      - key: LOG_LEVEL
+        value: INFO
+
+databases:
+  - name: ai-learning-platform-db
+    databaseName: learning_platform
+    user: learning
+    plan: basic-256mb
+
